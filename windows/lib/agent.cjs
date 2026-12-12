@@ -198,7 +198,7 @@ class AppServerClient extends require('node:events').EventEmitter {
 }
 
 function installUsageBadge() {
-  const VERSION = 56;
+  const VERSION = 59;
   const KEY = '__codexUsageBadge';
   if (window[KEY]?.version === VERSION) {
     window[KEY].place();
@@ -280,6 +280,22 @@ function installUsageBadge() {
     #codex-usage-badge .usage-secondary {
       --usage-color: var(--usage-normal-color); --usage-soft: var(--usage-normal-soft);
       --usage-ring-track: var(--usage-normal-track); --usage-glow: var(--usage-normal-glow);
+    }
+    #codex-usage-badge[data-inline] {
+      --usage-ring-size: 28px; flex-direction: row; gap: 8px; flex: none;
+      width: auto; height: 36px; margin: 0 4px; padding: 0;
+      border: none; box-shadow: none; background: transparent;
+    }
+    #codex-usage-badge[data-inline] > div {
+      flex: 0 0 28px; height: 28px; margin-right: 17px; padding: 0; justify-content: center;
+    }
+    #codex-usage-badge[data-inline] .usage-ring circle { stroke-width: 2.6; }
+    #codex-usage-badge[data-inline] .usage-number { font-size: 10px; font-weight: 550; }
+    #codex-usage-badge[data-inline] .usage-secondary::before,
+    #codex-usage-badge[data-inline] .usage-window { display: none; }
+    #codex-usage-badge[data-inline] .usage-reset {
+      position: absolute; left: 31px; top: 50%; transform: translateY(-50%); width: 14px;
+      font-size: 10px; line-height: 13px; white-space: pre; color: var(--usage-label); background: transparent;
     }
     #codex-usage-badge:hover { border-color: var(--usage-border-hover); }
     #codex-usage-badge:focus-visible { outline: 1px solid var(--usage-color); outline-offset: 2px; }
@@ -405,11 +421,12 @@ function installUsageBadge() {
   }
   function renderMeter(element, meter, accessible = true) {
     const percent = Number.isFinite(meter.percent) ? Math.max(0, Math.min(100, Math.round(meter.percent))) : null;
-    const number = percent === null ? '—' : `${percent}%`;
+    const number = percent === null ? '—' : badge.hasAttribute('data-inline') ? String(percent) : `${percent}%`;
     element.dataset.tone = meter.tone;
     if (element.querySelector('.usage-window').textContent !== meter.label) element.querySelector('.usage-window').textContent = meter.label;
     if (element.querySelector('.usage-number').textContent !== number) element.querySelector('.usage-number').textContent = number;
-    const resetText = percent === null || value.stale ? '—' : meter.resetText || '—';
+    const resetText = percent === null || value.stale || !meter.resetText ? '—'
+      : badge.hasAttribute('data-inline') ? meter.resetText.replace(/[:-]/, '\n') : meter.resetText;
     if (element.querySelector('.usage-reset').textContent !== resetText) element.querySelector('.usage-reset').textContent = resetText;
     const ring = element.querySelector('.usage-ring-value');
     ring.style.stroke = percent === null ? '' : usageRingColor(percent);
@@ -509,7 +526,12 @@ function installUsageBadge() {
     if (disposed || !document.body) return;
     if (!style.isConnected) (document.head ?? document.documentElement).appendChild(style);
     if (!tooltip.isConnected) document.body.appendChild(tooltip);
-    const nextRail = [...document.querySelectorAll('nav[data-app-navigation-rail]')].find(visible);
+    const usage = document.querySelector('aside .sidebar-navigation button[aria-label="用量"], aside .sidebar-navigation button[aria-label="Usage"]');
+    const nextRail = usage?.parentElement ?? [...document.querySelectorAll('nav[data-app-navigation-rail]')].find(visible);
+    if (badge.hasAttribute('data-inline') !== !!usage) {
+      badge.toggleAttribute('data-inline', !!usage);
+      render();
+    }
     if (rail !== nextRail) {
       if (rail) resizeObserver.unobserve(rail);
       rail = nextRail ?? null;
@@ -517,7 +539,7 @@ function installUsageBadge() {
     }
     // The current app places its help/profile footer after the flexible navigation list.
     // Own a sibling before that footer; do not reparent any React-owned elements.
-    const footer = rail && [...rail.children].filter(el => el !== badge && visible(el) && getComputedStyle(el).position !== 'absolute').at(-1);
+    const footer = usage ?? (rail && [...rail.children].filter(el => el !== badge && visible(el) && getComputedStyle(el).position !== 'absolute').at(-1));
     if (!rail || !footer) {
       badge.hidden = true;
       hideTooltip();

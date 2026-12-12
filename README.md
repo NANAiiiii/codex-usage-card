@@ -1,5 +1,7 @@
 # Codex Usage Card — Windows fork
 
+**开发分支 · 尚未发布**　新版侧栏在「用量」或 “Usage” 左侧显示剩余数值。圆环右边两行分别表示小时和分钟、月份和日期。悬停或键盘聚焦可查看完整时间。旧窄侧栏仍在环下显示百分比。下方 0.1.4 下载包不含此修复。 macOS 用户可查看[实验性补丁](macos/README.md)。
+
 在 Codex 侧栏显示五小时和每周剩余额度。非官方实验性 Windows 移植，不是 OpenAI 官方插件，也不是原作者维护或认可的 Windows 版本。
 
 ## Windows 0.1.4 Preview

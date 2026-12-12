@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Restore quota rings beside the Chinese or English usage button. Stack reset digits beside each ring and retain the legacy rail layout.
+- Add an offline browser regression fixture and an optional patch for the upstream macOS 0.9.4 Beta archive.
+
 ## Windows 0.1.4 Preview — 2026-11-04
 
 - Show service-provided reset times below quota labels: local 24-hour HH:mm for five-hour quota and MM-DD for weekly quota; keep full reset timestamps in tooltips, including single-ring accounts.

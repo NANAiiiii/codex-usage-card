@@ -1,8 +1,13 @@
-# Codex Usage Card — Windows fork
+# Codex Usage Card
 
-**开发分支 · 尚未发布**　新版侧栏在「用量」或 “Usage” 左侧显示剩余数值。圆环右边两行分别表示小时和分钟、月份和日期。悬停或键盘聚焦可查看完整时间。旧窄侧栏仍在环下显示百分比。下方 0.1.4 下载包不含此修复。 macOS 用户可查看[实验性补丁](macos/README.md)。
+非官方 Codex 侧栏额度助手。Windows 和 macOS 使用各自的启动方式。
 
-在 Codex 侧栏显示五小时和每周剩余额度。非官方实验性 Windows 移植，不是 OpenAI 官方插件，也不是原作者维护或认可的 Windows 版本。
+| 平台 | 启动入口 | 使用说明 |
+| --- | --- | --- |
+| Windows | 保留原图标和后台助手 | [Windows 安装与限制](windows/README.md) |
+| macOS | 可沿用原版。安装可选启动器后默认双图标，单图标自动切换为实验选项 | [侧栏补丁](macos/README.md) · [Dock 模式与回退](macos/README.md#dock) |
+
+**尚未发布**　源码已适配新版侧栏，在「用量」或 “Usage” 左侧显示剩余额度和两行重置时间。旧窄侧栏保留原排版。以下 Windows 0.1.4 下载包不含新版布局或 Mac 工具。
 
 ## Windows 0.1.4 Preview
 
@@ -29,7 +34,7 @@ Windows 源码、测试和构建脚本位于 `windows/`；发布程序只放在 
 
 Fork 自 [Lorie7813/codex-usage-card](https://github.com/Lorie7813/codex-usage-card)。Windows 额度脚本基于其 [v0.9.4 Beta macOS 发布包](https://github.com/Lorie7813/codex-usage-card/releases/tag/v0.9.4-beta.1)修改，新增 Windows 应用激活、后台宿主和自动启动助手。
 
-保留原作者版权及 [MIT 许可证](LICENSE)。原项目的 macOS 文件和历史发布资料保持原有归属；macOS 用户请使用[上游项目](https://github.com/Lorie7813/codex-usage-card)，不要运行 Windows 助手。
+保留原作者版权及 [MIT 许可证](LICENSE)。原项目的 macOS 文件和历史发布资料保持原有归属；macOS 以[上游项目](https://github.com/Lorie7813/codex-usage-card)为基础，可选用本仓库的[补丁和启动器](macos/README.md)。
 
 ## 问题反馈
 

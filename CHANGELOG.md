@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an optional macOS launcher with two pinned icons by default and experimental single-slot switching. Restore the original Dock entry on removal. Windows startup and packaging are unchanged.
 - Restore quota rings beside the Chinese or English usage button. Stack reset digits beside each ring and retain the legacy rail layout.
 - Add an offline browser regression fixture and an optional patch for the upstream macOS 0.9.4 Beta archive.
 
